@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Small Birthday Surprise — For Akhil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="intro-active">
+
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-cake">🎂</div>
+      <p class="loader-text">Preparing your surprise<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ============ CINEMATIC STUDIO INTRO ============ -->
+  <!-- An original "streaming special" style intro: a glowing logo letter
+       zooms in with a dramatic sound, then title cards announce the film. -->
+  <div id="cinema-intro">
+    <div class="cinema-flash" aria-hidden="true"></div>
+    <div class="cinema-letter">A</div>
+    <div class="cinema-text">
+      <p class="cinema-line cinema-presenting">Presenting</p>
+      <h2 class="cinema-line cinema-name">AKHIL</h2>
+      <p class="cinema-line cinema-tagline">Birthday Special</p>
+      <p class="cinema-line cinema-year">2026</p>
+    </div>
+    <button id="cinema-skip" class="intro-skip-btn">Skip intro →</button>
+  </div>
+
+  <!-- ============ UNIVERSE ANIMATION INTRO ============ -->
+  <!-- Starts pitch black, stars fade in, then arrange themselves into
+       "AKHIL" and then "Happy Birthday" before fading to reveal the site. -->
+  <div id="universe-screen">
+    <canvas id="universe-canvas"></canvas>
+    <button id="universe-skip" class="intro-skip-btn">Skip intro →</button>
+  </div>
+
+  <!-- ============ AMBIENT BACKGROUND (persists across screens) ============ -->
+  <div id="ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <canvas id="particles-canvas"></canvas>
+  </div>
+
+  <!-- Sparkle trail follows the cursor -->
+  <div id="sparkle-layer" aria-hidden="true"></div>
+
+  <!-- Top utility controls, visible on all screens -->
+  <div class="top-controls">
+    <button id="music-toggle" class="icon-btn" title="Play birthday music" aria-label="Toggle background music">
+      <span class="icon-music-off">🔇</span>
+      <span class="icon-music-on">🎵</span>
+    </button>
+    <button id="theme-toggle" class="icon-btn" title="Toggle light / dark mode" aria-label="Toggle theme">
+      <span class="icon-sun">☀️</span>
+      <span class="icon-moon">🌙</span>
+    </button>
+  </div>
+
+  <!-- Add your own royalty-free birthday tune as music.mp3 in this folder to enable the music button -->
+  <audio id="bg-music" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ============ SCREEN 1 — LOCK / LANDING ============ -->
+  <main id="screen-lock" class="screen active-screen">
+    <header class="screen-topbar">
+      <div class="topbar-left">🎂 Akhil's Birthday</div>
+      <div class="topbar-right">
+        <span id="live-date"></span>
+        <span class="dot-sep">•</span>
+        <span id="live-clock"></span>
+      </div>
+    </header>
+
+    <div class="lock-stage">
+      <div class="glass-card lock-card">
+        <div class="card-glow-border"></div>
+        <h1 class="typewriter-heading" data-text="A Small Birthday Surprise">A Small Birthday Surprise</h1>
+        <p class="lock-subtitle">Only one person can unlock this.</p>
+
+        <form id="lock-form" class="lock-form" autocomplete="off">
+          <div class="input-wrap">
+            <input
+              type="text"
+              id="dob-input"
+              placeholder="Enter your Date of Birth (DD/MM/YYYY)"
+              maxlength="10"
+              inputmode="numeric"
+              aria-label="Date of birth"
+            />
+            <div class="input-glow"></div>
+          </div>
+          <button type="submit" class="btn btn-primary ripple-btn">
+            <span>Unlock</span>
+          </button>
+        </form>
+
+        <p id="lock-error" class="lock-error">Oops! That's not your birthday. 🎈</p>
+      </div>
+
+      <!-- Door / unlock overlay animation -->
+      <div id="door-overlay" aria-hidden="true">
+        <div class="door door-left"></div>
+        <div class="door door-right"></div>
+        <div class="door-glow"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ SCREEN 2 — GREETING ============ -->
+  <main id="screen-greet" class="screen">
+    <div class="greet-stage">
+      <div class="profile-wrap">
+        <div class="profile-glow-ring"></div>
+        <img src="profile.jpg" alt="A funny photo of Sindhu" class="profile-img" id="profile-img" />
+      </div>
+
+      <div class="speech-bubble glass-card">
+        <p>Hey Akhil 😄</p>
+        <p>Looks like you unlocked the surprise!</p>
+        <p>Ready to see what's waiting for you?</p>
+      </div>
+
+      <button id="unlock-surprise-btn" class="btn btn-glow ripple-btn">
+        <span>Unlock Surprise ✨</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ============ SCREEN 3 — BIRTHDAY MESSAGE ============ -->
+  <main id="screen-birthday" class="screen">
+    <div class="birthday-stage">
+
+      <div class="glass-card birthday-card">
+        <div class="card-glow-border"></div>
+        <h1 class="typewriter-heading" data-text="🎉 Happy Birthday MAN!! 🎉">🎉 Happy Birthday Akhil! 🎉</h1>
+
+        <p class="birthday-message">
+          Happy Birthday, Akhil!<br><br>
+          Wishing you a year filled with good health, exciting opportunities, and
+          countless happy memories. Keep believing in yourself, enjoy every moment,
+          and continue achieving great things. Have a fantastic day and an amazing
+          year ahead!
+        </p>
+
+        <ul class="wishes-list">
+          <li>✨ Stay happy.</li>
+          <li>✨ Keep smiling.</li>
+          <li>✨ Keep winning.</li>
+          <li>✨ Have an amazing year ahead!</li>
+        </ul>
+
+        <!-- Animated gift box -->
+        <div class="gift-zone">
+          <p class="gift-hint">Tap the gift 🎁</p>
+          <button id="gift-box" class="gift-box" aria-label="Open gift">
+            <div class="gift-lid"></div>
+            <div class="gift-base">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+            </div>
+            <div class="gift-cake" id="gift-cake">
+              <div class="cake-candle">
+                <span class="flame"></span>
+              </div>
+              <div class="cake-top"></div>
+              <div class="cake-middle"></div>
+              <div class="cake-base"></div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Mystery Gift Boxes -->
+        <div class="mystery-zone">
+          <p class="gift-hint">Pick a box, any box 👇</p>
+          <div class="mystery-grid">
+
+            <button class="mystery-box" data-category="meme" aria-label="Open mystery gift 1">
+              <div class="mystery-box-inner">
+                <div class="mystery-face mystery-front">🎁</div>
+                <div class="mystery-face mystery-back">😂</div>
+              </div>
+            </button>
+
+            <button class="mystery-box" data-category="compliment" aria-label="Open mystery gift 2">
+              <div class="mystery-box-inner">
+                <div class="mystery-face mystery-front">🎁</div>
+                <div class="mystery-face mystery-back">💛</div>
+              </div>
+            </button>
+
+            <button class="mystery-box" data-category="quote" aria-label="Open mystery gift 3">
+              <div class="mystery-box-inner">
+                <div class="mystery-face mystery-front">🎁</div>
+                <div class="mystery-face mystery-back">💬</div>
+              </div>
+            </button>
+
+            <button class="mystery-box" data-category="wish" aria-label="Open mystery gift 4">
+              <div class="mystery-box-inner">
+                <div class="mystery-face mystery-front">🎁</div>
+                <div class="mystery-face mystery-back">🎂</div>
+              </div>
+            </button>
+
+          </div>
+
+          <!-- Shared reveal panel: shows the full text for whichever box was last opened -->
+          <div id="mystery-reveal" class="mystery-reveal">
+            <span class="mystery-reveal-tag" id="mystery-reveal-tag"></span>
+            <p id="mystery-reveal-text"></p>
+          </div>
+
+          <p class="mystery-hint-sub">Tap a box again to close it and try another surprise.</p>
+        </div>
+
+        <button id="fireworks-btn" class="btn btn-secondary ripple-btn">
+          <span>🎆 Celebrate Again</span>
+        </button>
+      </div>
+
+      <!-- Floating birthday emojis layer -->
+      <div id="emoji-layer" aria-hidden="true"></div>
+      <!-- Floating balloons layer -->
+      <div id="balloon-layer" aria-hidden="true"></div>
+    </div>
+
+    <footer class="site-footer glass-card">
+      <p class="footer-main">Made with care, Love, Sindhuuuuu ❤️</p>
+      <p class="footer-sub">Hope this little surprise brings a smile to your day.</p>
+    </footer>
+  </main>
+
+  <!-- ============ SECRET ENDING ============ -->
+  <!-- Triggered when Akhil scrolls all the way down to the footer. -->
+  <div id="secret-ending" aria-hidden="true">
+    <div class="secret-content">
+      <p class="secret-wait">Wait...</p>
+      <p class="secret-stay">Don't Leave Yet</p>
+    </div>
+    <div class="secret-final">
+      <h2 class="secret-final-heading">Thank You For Visiting</h2>
+      <p class="secret-final-sub">Hope this made you smile 😊</p>
+      <p class="secret-final-sign">— with Love,Sindhuuuu</p>
+      <button id="secret-close-btn" class="btn btn-secondary ripple-btn">
+        <span>Back to the site</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Confetti / fireworks canvas, overlays everything -->
+  <canvas id="fx-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
